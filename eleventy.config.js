@@ -3,6 +3,16 @@ import path from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
 
 const MANIFEST_PATH = path.join('src', '_data', 'images.json');
+const PROJECTS_PATH = path.join('src', '_data', 'projects.json');
+const HIDDEN_PATH = path.join('src', '_data', 'hidden.json');
+
+function loadJson(filePath, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
 
 function normalizePathPrefix(value = '/') {
   if (!value) return '/';
@@ -13,11 +23,7 @@ function normalizePathPrefix(value = '/') {
 const pathPrefix = normalizePathPrefix(process.env.PATH_PREFIX);
 
 function loadManifest() {
-  try {
-    return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
-  } catch {
-    return {};
-  }
+  return loadJson(MANIFEST_PATH, {});
 }
 
 function escapeAttr(value = '') {
@@ -32,6 +38,13 @@ export default function (eleventyConfig) {
   const images = loadManifest();
 
   eleventyConfig.addPlugin(HtmlBasePlugin, { baseHref: pathPrefix });
+
+  // Projects minus anything listed in src/_data/hidden.json (reversible hiding).
+  eleventyConfig.addGlobalData('visibleProjects', () => {
+    const hidden = loadJson(HIDDEN_PATH, []);
+    const projects = loadJson(PROJECTS_PATH, []);
+    return projects.filter((project) => !hidden.includes(project.slug));
+  });
 
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   if (fs.existsSync('.nojekyll')) {

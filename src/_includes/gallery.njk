@@ -1,5 +1,5 @@
 <section class="project-covers">
-  {% for project in projects %}
+  {% for project in visibleProjects %}
     {% set coverLoading = "eager" if loop.index <= 4 else "lazy" %}
     {% set coverPriority = "high" if loop.index <= 2 else "" %}
     <a class="project-cover" href="/{{ project.slug }}/">

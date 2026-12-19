@@ -13,7 +13,7 @@ eleventyExcludeFromCollections: true
   <url>
     <loc>{{ site.baseUrl }}/bio-2/</loc>
   </url>
-{%- for project in projects %}
+{%- for project in visibleProjects %}
   <url>
     <loc>{{ site.baseUrl }}/{{ project.slug }}/</loc>
   </url>
