@@ -45,24 +45,24 @@
   "flail-wip/cover": {
     "key": "flail-wip/cover",
     "width": 1200,
-    "height": 938,
-    "aspect": 1.2793,
+    "height": 886,
+    "aspect": 1.3544,
     "formats": {
       "webp": [
         {
           "src": "/assets/img/flail-wip/cover-400.webp",
           "width": 400,
-          "height": 313
+          "height": 295
         },
         {
           "src": "/assets/img/flail-wip/cover-800.webp",
           "width": 800,
-          "height": 626
+          "height": 591
         },
         {
           "src": "/assets/img/flail-wip/cover-1200.webp",
           "width": 1200,
-          "height": 938
+          "height": 886
         }
       ],
       "fallbackType": "jpeg",
@@ -70,17 +70,17 @@
         {
           "src": "/assets/img/flail-wip/cover-400.jpg",
           "width": 400,
-          "height": 313
+          "height": 295
         },
         {
           "src": "/assets/img/flail-wip/cover-800.jpg",
           "width": 800,
-          "height": 626
+          "height": 591
         },
         {
           "src": "/assets/img/flail-wip/cover-1200.jpg",
           "width": 1200,
-          "height": 938
+          "height": 886
         }
       ]
     }

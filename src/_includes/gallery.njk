@@ -1,8 +1,9 @@
 <section class="project-covers">
-  {% for project in visibleProjects %}
+  {% for project in projects %}
     {% set coverLoading = "eager" if loop.index <= 4 else "lazy" %}
     {% set coverPriority = "high" if loop.index <= 2 else "" %}
-    <a class="project-cover" href="/{{ project.slug }}/">
+    {% set externalUrl = externalLinks[project.slug] %}
+    <a class="project-cover" href="{{ externalUrl if externalUrl else '/' + project.slug + '/' }}"{% if externalUrl %} target="_blank" rel="noopener"{% endif %}>
       <div class="cover-image">
         {% picture project.slug + "/cover", "", "(max-width: 540px) 100vw, (max-width: 932px) 50vw, 25vw", "cover-img", coverLoading, coverPriority %}
       </div>
