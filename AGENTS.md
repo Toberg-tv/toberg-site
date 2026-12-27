@@ -14,6 +14,10 @@ the Let's Encrypt certificate is approved (covers `toberg.tv` + `www.toberg.tv`)
 **Enforce HTTPS** is on. The runbook and rollback remain in **`docs/domain-cutover.md`**.
 **Do not change MX/TXT/email records or cancel Adobe** without explicit approval.
 
+## Working style
+- Plan before acting: if I was asked to do something, first state the plan in a short list — what will change, which files/tools, side effects, and how it will be verified — then stop and wait for an explicit "go". A question is not approval. One "go" covers only the plan just presented; changed scope needs a new "go". Don't infer approval from silence.
+- Read-only checks are free: reading, searching and inspecting (needed to answer a question or draft a plan) need no "go". Everything that writes, moves, installs, schedules, delegates, sends, publishes, or changes a device/service state needs one.
+
 ## Commands
 
 - `npm install`
